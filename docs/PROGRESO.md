@@ -4,11 +4,11 @@
 - [x] Repositorio GitHub creado (`4lejandroquintero/dataminds-benchmark-transaccional`)
 - [x] Estructura base y ramas GitFlow (`main`, `develop`, `feature/docs-y-specs`)
 - [x] `.gitignore`, `README.md`, `docs/SPECS_TECNICAS.md` y `docs/PROGRESO.md`
-- [ ] Merge de `feature/docs-y-specs` hacia `develop`
+- [x] Merge de `feature/docs-y-specs` hacia `develop`
 
 ## Etapa 2: Infraestructura en Contenedores (`infraestructura/`)
-- [ ] `infraestructura/postgres/init.sql`
-- [ ] `infraestructura/docker-compose.yml` (PostgreSQL 16 + Kafka + Zookeeper + LocalStack)
+- [x] `infraestructura/postgres/init.sql`
+- [x] `infraestructura/docker-compose.yml` (PostgreSQL 16 + Kafka + Zookeeper + LocalStack)
 
 ## Etapa 3: Grupo A — Línea Base Síncrona (`grupo-a-sincrono/`)
 - [ ] Proyecto Maven Java 21 + Spring Web MVC + JDBC/JPA + OpenAPI
