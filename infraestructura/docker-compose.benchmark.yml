@@ -1,0 +1,47 @@
+services:
+  grupo-a-sincrono:
+    build:
+      context: ../grupo-a-sincrono
+      dockerfile: Dockerfile
+    container_name: dataminds-grupo-a
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/transaccional_db
+      SPRING_DATASOURCE_USERNAME: dataminds_user
+      SPRING_DATASOURCE_PASSWORD: dataminds_pass
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1024M
+    cpus: 1.0
+    mem_limit: 1024m
+    networks:
+      - infraestructura_dataminds-net
+
+  grupo-b-reactivo:
+    build:
+      context: ../grupo-b-reactivo
+      dockerfile: Dockerfile
+    container_name: dataminds-grupo-b
+    ports:
+      - "8082:8082"
+    environment:
+      SPRING_R2DBC_URL: r2dbc:postgresql://postgres:5432/transaccional_db
+      SPRING_R2DBC_USERNAME: dataminds_user
+      SPRING_R2DBC_PASSWORD: dataminds_pass
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1024M
+    cpus: 1.0
+    mem_limit: 1024m
+    networks:
+      - infraestructura_dataminds-net
+
+networks:
+  infraestructura_dataminds-net:
+    external: true
