@@ -1,6 +1,6 @@
 package co.edu.uniminuto.dataminds.sincrono.infrastructure.adapter.in.web.exception;
 
-import co.edu.uniminuto.dataminds.sincrono.domain.exception.TransaccionNoEncontradaException;
+import co.edu.uniminuto.dataminds.sincrono.domain.exception.TransactionNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -15,36 +15,36 @@ import java.util.Map;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-    @ExceptionHandler(TransaccionNoEncontradaException.class)
-    public ResponseEntity<Map<String, Object>> manejarNoEncontrada(TransaccionNoEncontradaException ex) {
-        return construirRespuesta(HttpStatus.NOT_FOUND, ex.getMessage());
+    @ExceptionHandler(TransactionNotFoundException.class)
+    public ResponseEntity<Map<String, Object>> handleNotFound(TransactionNotFoundException ex) {
+        return buildResponse(HttpStatus.NOT_FOUND, ex.getMessage());
     }
 
     @ExceptionHandler(IllegalArgumentException.class)
-    public ResponseEntity<Map<String, Object>> manejarArgumentoInvalido(IllegalArgumentException ex) {
-        return construirRespuesta(HttpStatus.BAD_REQUEST, ex.getMessage());
+    public ResponseEntity<Map<String, Object>> handleIllegalArgument(IllegalArgumentException ex) {
+        return buildResponse(HttpStatus.BAD_REQUEST, ex.getMessage());
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<Map<String, Object>> manejarValidacionDto(MethodArgumentNotValidException ex) {
-        Map<String, String> erroresCampos = new HashMap<>();
+    public ResponseEntity<Map<String, Object>> handleValidation(MethodArgumentNotValidException ex) {
+        Map<String, String> fieldErrors = new HashMap<>();
         ex.getBindingResult().getFieldErrors()
-                .forEach(error -> erroresCampos.put(error.getField(), error.getDefaultMessage()));
+                .forEach(error -> fieldErrors.put(error.getField(), error.getDefaultMessage()));
 
-        Map<String, Object> cuerpo = new HashMap<>();
-        cuerpo.put("timestamp", OffsetDateTime.now(ZoneOffset.UTC));
-        cuerpo.put("status", HttpStatus.BAD_REQUEST.value());
-        cuerpo.put("error", "Error de validacion en la solicitud");
-        cuerpo.put("detalles", erroresCampos);
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(cuerpo);
+        Map<String, Object> body = new HashMap<>();
+        body.put("timestamp", OffsetDateTime.now(ZoneOffset.UTC));
+        body.put("status", HttpStatus.BAD_REQUEST.value());
+        body.put("error", "Error de validacion en la solicitud");
+        body.put("details", fieldErrors);
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(body);
     }
 
-    private ResponseEntity<Map<String, Object>> construirRespuesta(HttpStatus status, String mensaje) {
-        Map<String, Object> cuerpo = Map.of(
+    private ResponseEntity<Map<String, Object>> buildResponse(HttpStatus status, String message) {
+        Map<String, Object> body = Map.of(
                 "timestamp", OffsetDateTime.now(ZoneOffset.UTC),
                 "status", status.value(),
-                "error", mensaje
+                "error", message
         );
-        return ResponseEntity.status(status).body(cuerpo);
+        return ResponseEntity.status(status).body(body);
     }
 }
