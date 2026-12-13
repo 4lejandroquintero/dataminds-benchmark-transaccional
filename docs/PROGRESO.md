@@ -16,10 +16,10 @@
 - [X] Dockerfile con límites fijos (`1.0 vCPU`, `1024m`)
 
 ## Etapa 4: Grupo B — Motor Reactivo Asíncrono (`grupo-b-reactivo/`)
-- [ ] Proyecto Maven Java 21 + Spring WebFlux + R2DBC + Kafka + Resilience4j
-- [ ] Arquitectura Hexagonal (`domain`, `application`, `infrastructure`) + DLT
-- [ ] Pruebas unitarias con `StepVerifier` e integración con `Testcontainers`
-- [ ] Dockerfile con límites fijos (`1.0 vCPU`, `1024m`)
+- [x] Proyecto Maven Java 21 + Spring WebFlux + R2DBC + Kafka + Resilience4j
+- [x] Arquitectura Hexagonal (`domain`, `application`, `infrastructure`) + DLT
+- [x] Pruebas unitarias con `StepVerifier` e integración con `Testcontainers`
+- [x] Dockerfile con límites fijos (`1.0 vCPU`, `1024m`)
 
 ## Etapa 5: Banco de Estrés (`pruebas-carga/`) y Cierre de Tesis
 - [ ] Scripts k6 (carga progresiva, estrés y falla controlada)

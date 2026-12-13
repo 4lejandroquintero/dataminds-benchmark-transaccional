@@ -1,0 +1,64 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: grupo-b-reactivo
+
+  r2dbc:
+    url: r2dbc:postgresql://127.0.0.1:5435/transaccional_db
+    username: dataminds_user
+    password: dataminds_pass
+    pool:
+      initial-size: 10
+      max-size: 20
+      max-idle-time: 30m
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+    consumer:
+      group-id: dataminds-reactive-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "co.edu.uniminuto.dataminds.reactive.*"
+
+app:
+  kafka:
+    topics:
+      ingestion: transacciones.ingesta.v1
+      dlt: transacciones.ingesta.dlt.v1
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      transactionIngestion:
+        registerHealthIndicator: true
+        slidingWindowType: COUNT_BASED
+        slidingWindowSize: 20
+        minimumNumberOfCalls: 10
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10s
+        permittedNumberOfCallsInHalfOpenState: 5
+  timelimiter:
+    instances:
+      transactionIngestion:
+        timeoutDuration: 3s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus,circuitbreakers
+  endpoint:
+    health:
+      show-details: always
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
