@@ -11,9 +11,9 @@
 - [x] `infraestructura/docker-compose.yml` (PostgreSQL 16 + Kafka + Zookeeper + LocalStack)
 
 ## Etapa 3: Grupo A — Línea Base Síncrona (`grupo-a-sincrono/`)
-- [ ] Proyecto Maven Java 21 + Spring Web MVC + JDBC/JPA + OpenAPI
-- [ ] Arquitectura Hexagonal (`domain`, `application`, `infrastructure`)
-- [ ] Dockerfile con límites fijos (`1.0 vCPU`, `1024m`)
+- [X] Proyecto Maven Java 21 + Spring Web MVC + JDBC/JPA + OpenAPI
+- [X] Arquitectura Hexagonal (`domain`, `application`, `infrastructure`)
+- [X] Dockerfile con límites fijos (`1.0 vCPU`, `1024m`)
 
 ## Etapa 4: Grupo B — Motor Reactivo Asíncrono (`grupo-b-reactivo/`)
 - [ ] Proyecto Maven Java 21 + Spring WebFlux + R2DBC + Kafka + Resilience4j
