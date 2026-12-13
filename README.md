@@ -37,6 +37,7 @@ dataminds-benchmark-transaccional/
 ---
 
 ## 4. Guía de Ejecución y Documentación Técnica
+* **Arquitectura y decisiones de diseño:** [`docs/ARQUITECTURA_Y_DISENO.md`](docs/ARQUITECTURA_Y_DISENO.md)
 * **Contratos REST y modelo de datos:** [`docs/SPECS_TECNICAS.md`](docs/SPECS_TECNICAS.md)
 * **Comandos de despliegue y pruebas k6:** [`docs/GUIA_EJECUCION.md`](docs/GUIA_EJECUCION.md)
 * **Control de hitos del proyecto:** [`docs/PROGRESO.md`](docs/PROGRESO.md)
