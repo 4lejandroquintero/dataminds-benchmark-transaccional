@@ -22,6 +22,6 @@
 - [x] Dockerfile con límites fijos (`1.0 vCPU`, `1024m`)
 
 ## Etapa 5: Banco de Estrés (`pruebas-carga/`) y Cierre de Tesis
-- [ ] Scripts k6 (carga progresiva, estrés y falla controlada)
-- [ ] Recolección de métricas (p50, p95, p99, RPS, Heap/CPU, HTTP 5xx)
-- [ ] Redacción final de Capítulos 4, 5 y Apéndices C, D, E en `v6`
+- [x] Scripts k6 (carga progresiva, estrés y falla controlada)
+- [x] Recolección de métricas (p50, p95, p99, RPS, Heap/CPU, HTTP 5xx)
+- [x] Redacción final de Capítulos 4, 5 y Apéndices C, D, E en `v6`
